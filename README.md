@@ -2,7 +2,7 @@
 
 Website redesign and product platform for a 3D modeling and 3D printing studio.
 
-Current status: planning and architecture are complete, and implementation starts in Phase 1 (Home MVP).
+Current status: Business flows and Backoffice plannification in Phase 4.
 
 ## Project Goals
 
