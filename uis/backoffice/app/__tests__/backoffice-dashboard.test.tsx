@@ -11,7 +11,7 @@ describe("BackofficeDashboard", () => {
     expect(screen.getByRole("link", { name: "Switch to English" })).toHaveAttribute("href", "/backoffice/en");
     expect(screen.getByRole("link", { name: "Cambiar a Español" })).toHaveAttribute("aria-current", "true");
     expect(screen.getByRole("button", { name: "Nuevo producto — Próximamente" })).toHaveAttribute("aria-disabled", "true");
-    expect(screen.getAllByRole("button", { name: "Ventas — Próximamente", hidden: true })[0]).toHaveAttribute("aria-disabled", "true");
+    expect(screen.getAllByRole("link", { name: "Ventas", hidden: true })[0]).toHaveAttribute("href", "/backoffice/es/sales");
     expect(screen.getByRole("button", { name: "Mes" })).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(screen.getByRole("button", { name: "Año" }));
     expect(screen.getByRole("button", { name: "Año" })).toHaveAttribute("aria-pressed", "true");

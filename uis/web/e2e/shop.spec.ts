@@ -1,6 +1,18 @@
 import { expect, test } from "@playwright/test";
 
 test.describe("Shop page", () => {
+  test("product cards have rounded corners while buttons remain square", async ({ page }) => {
+    await page.goto("/en/shop");
+    const product = page.getByRole("heading", { name: "Custom Helmet Kit" }).locator("xpath=ancestor::article");
+    await expect(product).toHaveCSS("border-radius", "8px");
+    await expect(product.getByRole("button", { name: "Add to cart: Custom Helmet Kit" })).toHaveCSS("border-radius", "0px");
+    await page.goto("/en/shop/mando-helmet-kit");
+    await expect(page.getByRole("heading", { name: "Custom Helmet Kit", level: 2 }).locator("..")).toHaveCSS("border-radius", "8px");
+    await expect(page.getByRole("button", { name: "Enlarge Custom Helmet Kit" })).toHaveCSS("border-radius", "0px");
+    const related = page.getByRole("region", { name: "Related products" });
+    await expect(related.locator("article").first()).toHaveCSS("border-radius", "8px");
+  });
+
   test("opens from navigation and supports category filters and cart adds", async ({ page }) => {
     await page.goto("/en");
     await page.getByRole("navigation", { name: "Main navigation" }).getByRole("link", { name: "Shop" }).click();

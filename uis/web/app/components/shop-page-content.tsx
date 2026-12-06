@@ -207,7 +207,7 @@ export function ShopPageContent({ dict, locale, initialCollection = null }: Shop
               {visibleProducts.map((product, index) => (
                 <article
                   key={product.id}
-                  className="group flex flex-col overflow-hidden border border-white/10 bg-white/[0.035] transition-colors duration-300 hover:border-primary/45"
+                  className="group flex flex-col overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] transition-colors duration-300 hover:border-primary/45"
                   style={{ animationDelay: `${(index % 3) * 90}ms` }}
                 >
                   <Link href={`/${locale}/shop/${product.id}`} aria-label={product.title}>

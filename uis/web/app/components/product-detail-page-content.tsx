@@ -114,7 +114,7 @@ export function ProductDetailPageContent({ product, dict, locale }: ProductDetai
               <p className="mt-5 break-words font-label text-[10px] uppercase leading-5 text-text-dim">{text.reference}: {product.id}</p>
             </div>
 
-            <div className="min-w-0 border-t-2 border-primary bg-white/[0.035] p-6 md:p-8">
+            <div className="min-w-0 rounded-lg border-t-2 border-primary bg-white/[0.035] p-6 md:p-8">
               <div className="mb-5 flex flex-wrap items-center justify-between gap-3 font-label text-[10px] uppercase">
                 <span className="text-primary">{categoryLabels[product.category]} / {collection}</span>
               </div>
@@ -185,7 +185,7 @@ export function ProductDetailPageContent({ product, dict, locale }: ProductDetai
               </div>
               <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                 {related.map((item) => (
-                  <article key={item.id} className="group border border-white/10 bg-white/[0.035] transition-colors hover:border-primary/45">
+                  <article key={item.id} className="group overflow-hidden rounded-lg border border-white/10 bg-white/[0.035] transition-colors hover:border-primary/45">
                     <Link href={`/${locale}/shop/${item.id}`} className="block h-full">
                       <div className="relative flex aspect-[4/3] items-center justify-center border-b border-white/10 bg-cover bg-center" style={{ backgroundImage: item.image.gradient }}>
                         {item.image.src ? <Image src={item.image.src} alt={item.image.alt} fill sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" className="object-contain" /> : <span aria-hidden="true"><CubeIcon className="h-20 w-20 text-white/20" /></span>}
