@@ -3,17 +3,19 @@
   "version": "0.1.0",
   "private": true,
   "workspaces": [
-    "uis/web"
+    "uis/web",
+    "uis/backoffice"
   ],
   "scripts": {
     "dev:web": "npm run dev --workspace=web",
+    "dev:backoffice": "npm run dev --workspace=backoffice",
     "build:web": "npm run build --workspace=web",
     "test:web": "npm test --workspace=web",
     "lint:web": "npm run lint --workspace=web",
     "typecheck:web": "npm exec --workspace=web -- tsc --noEmit"
   },
   "dependencies": {
-    "next": "16.3.3",
+    "next": "16.5.0",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },

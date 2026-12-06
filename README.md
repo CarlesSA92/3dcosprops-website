@@ -78,9 +78,15 @@ When implementation begins (Phase 1), bootstrap the web app inside uis/web with 
 
 Run in development mode:
 
-1. cd uis/web
-2. npm run dev
-3. Open http://localhost:3000
+1. Run `npm install` from the repository root.
+2. Run `npm run dev:web` for the public website at http://localhost:3000.
+3. Run `npm run dev:backoffice` in another terminal for the visual preview at http://localhost:3001/backoffice/es (or `/backoffice/en`).
+
+The backoffice is a separate application with mock data and no authentication or
+authorization. Do not use it for protected content or operational access until
+server-side access control is implemented. Its links to the public website default
+to `http://localhost:3000` in development and `https://3dcosprops.com` in production;
+set `NEXT_PUBLIC_WEB_URL` to the public website origin when a different URL is needed.
 
 Web serves shared media through `uis/web/public/media`, a symlink to the root
 `assets/` directory. Keep shared files in `assets/` and reference them as

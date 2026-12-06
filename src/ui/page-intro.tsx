@@ -13,6 +13,8 @@ type PageIntroProps = {
   compact?: boolean;
   /** Additional classes for the section container. Override min-height etc. */
   className?: string;
+  ctaSecondaryHref?: string;
+  ctaPrimaryHref?: string;
 };
 
 function ArrowIcon() {
@@ -40,7 +42,7 @@ function EditIcon() {
  * tag line, animated title, body text, and two CTA buttons.
  * Reusable across pages as a consistent hero/introduction.
  */
-export function PageIntro({ content, bgOpacity = 0.3, showCta = true, compact = false, className = "" }: PageIntroProps) {
+export function PageIntro({ content, bgOpacity = 0.3, showCta = true, compact = false, className = "", ctaSecondaryHref = "/projects", ctaPrimaryHref = "#commissions" }: PageIntroProps) {
   return (
     <section className={`relative flex ${compact ? "py-12 md:py-16" : "min-h-[90vh]"} items-center justify-center overflow-hidden px-6 md:px-8 ${className}`}>
       <ScalesBackground opacity={bgOpacity} />
@@ -66,11 +68,11 @@ export function PageIntro({ content, bgOpacity = 0.3, showCta = true, compact = 
         {/* CTA buttons */}
         {showCta && (
           <div className="animate-reveal-up-3 opacity-0 mt-8 sm:mt-12 flex flex-col items-center justify-center gap-4 sm:flex-row sm:w-auto">
-            <CtaButton href="/projects" variant="primary">
+            <CtaButton href={ctaSecondaryHref} variant="primary">
               {content.ctaSecondary}
               <span aria-hidden="true"><ArrowIcon /></span>
             </CtaButton>
-            <CtaButton href="#commissions" variant="secondary">
+            <CtaButton href={ctaPrimaryHref} variant="secondary">
               {content.ctaPrimary}
               <span aria-hidden="true"><EditIcon /></span>
             </CtaButton>

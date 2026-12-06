@@ -4,16 +4,20 @@ import { FeatureCard } from "@shared/ui/feature-card";
 import { CarouselSection } from "@shared/ui/carousel-section";
 import { SettingsIcon, PenIcon } from "@shared/icons";
 import type { HomePageContentDict } from "@shared/types/content";
+import type { Locale } from "../i18n";
 
 type HomePageContentProps = {
   dict: HomePageContentDict;
+  locale?: Locale;
 };
 
-export function HomePageContent({ dict }: HomePageContentProps) {
+export function HomePageContent({ dict, locale = "en" }: HomePageContentProps) {
   return (
     <main id="top">
       {/* ── Hero Section ── */}
       <PageIntro
+        ctaSecondaryHref={`/${locale}/projects`}
+        ctaPrimaryHref={`/${locale}/commissions`}
         content={{
           tag: dict.heroTag,
           title: dict.heroTitle,

@@ -59,8 +59,14 @@ describe("HomePageContent", () => {
 
   it("should render CTA buttons", () => {
     render(<HomePageContent dict={mockDict} />);
-    expect(screen.getByText("Explore Projects")).toBeInTheDocument();
-    expect(screen.getByText("Start Commission")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Explore Projects" })).toHaveAttribute("href", "/en/projects");
+    expect(screen.getByRole("link", { name: "Start Commission" })).toHaveAttribute("href", "/en/commissions");
+  });
+
+  it("preserves the Spanish locale in hero links", () => {
+    render(<HomePageContent dict={mockDict} locale="es" />);
+    expect(screen.getByRole("link", { name: "Explore Projects" })).toHaveAttribute("href", "/es/projects");
+    expect(screen.getByRole("link", { name: "Start Commission" })).toHaveAttribute("href", "/es/commissions");
   });
 
   it("should render the services section", () => {

@@ -1,18 +1,19 @@
 # 3D CosProps - Project Progress
 
 ## Global Status
-- Current phase: Phase 3 foundation/UI scope complete ✅; Phase 4 (Full Commerce and Services Integration) next
-- Last update: 2026-11-27 — planned an early visual Backoffice prototype in Phase 4, with implementation and API integration delivered incrementally by workflow
-- Scope decision: Phase 1 complete; Phase 2 complete for documented UI scope; Phase 3 foundation/UI scope complete; Phase 4 not started
+- Current phase: Phase 3 foundation/UI scope complete ✅; Phase 4 visual Backoffice prototyping started
+- Last update: 2026-12-06 — added a visual-only Backoffice Dashboard prototype with mock data
+- Scope decision: Phase 1 complete; Phase 2 complete for documented UI scope; Phase 3 foundation/UI scope complete; Phase 4 visual prototyping started, integrations not started
 - Phase 0 status: Completed
 - Phase 1 status: Completed
 - Phase 2 status: Completed
 - Phase 3 status: Foundation/UI scope completed (not production commerce readiness)
-- Phase 4 status: Not started
+- Phase 4 status: Visual prototype started; commerce and backend integration not started
 - Payment-provider status: Stripe (cards) + PayPal selected; real checkout integration, compliance, and backend flows remain Phase 4 work.
 - Accessibility/SEO audit note: all implemented localized page families were inspected for landmarks, labels, keyboard semantics, metadata, and structured data. Automated verification: TypeScript passed; 109/109 unit tests passed; ESLint completed with five existing warnings and no errors; `git diff --check` passed. This is a code review, not a manual WCAG conformance or screen-reader sign-off.
 - Audit follow-up: verify product-specific structured data and runtime accessibility (keyboard/focus/dialog behavior) during Phase 4 QA; the product detail currently relies on global Organization data rather than Product JSON-LD.
 - Backoffice planning decision (2026-11-23; sequencing clarified 2026-11-27): create a visual-only Backoffice prototype during Phase 4 planning/early delivery, using mock data to expose UX and operational requirements. Then specify, implement, and connect each workflow incrementally. A visual prototype does not approve business rules, grant access, or authorize backend actions. Do not duplicate prototype/UI tasks in Phase 5; Phase 5 owns operational backend capabilities and production connections.
+- Backoffice Dashboard prototype (2026-12-06): the separate `uis/backoffice` app runs on port 3001, with `/backoffice/es` and `/backoffice/en` providing a responsive preview with the planned navigation, disabled quick actions, sample KPIs, a week/month/year sales chart, recent sales and incoming commissions with independent empty states. Profile links to the existing public profile on the web app. Data is simulated; views and actions are not connected. The preview has no authentication or RBAC and must not be used for protected content or operational access; implement server-side authorization before adding either.
 
 ## Progress Tracking Rules
 - Mark each item with [x] only when fully completed.

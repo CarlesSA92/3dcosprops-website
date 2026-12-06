@@ -1,6 +1,20 @@
 import { test, expect } from "@playwright/test";
 
 test.describe("Home page smoke tests", () => {
+  for (const { locale, projects, commissions } of [
+    { locale: "en", projects: "Explore Projects", commissions: "Start Commission" },
+    { locale: "es", projects: "Ver Portfolio", commissions: "Iniciar Encargo" },
+  ]) {
+    test(`hero links navigate to the ${locale} projects and commissions pages`, async ({ page }) => {
+      await page.goto(`/${locale}`);
+      await page.getByRole("link", { name: projects, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/projects$`));
+      await page.goto(`/${locale}`);
+      await page.getByRole("link", { name: commissions, exact: true }).click();
+      await expect(page).toHaveURL(new RegExp(`/${locale}/commissions$`));
+    });
+  }
+
   test("should load the home page in English and show hero content", async ({ page }) => {
     await page.goto("/en");
 
@@ -60,7 +74,7 @@ test.describe("Home page smoke tests", () => {
     await page.goto("/en");
 
     // Mobile menu button should be visible
-    const menuButton = page.locator('button[aria-label*="menu" i], button[aria-label*="Menu" i]');
+    const menuButton = page.getByRole("button", { name: "Open menu" });
     await expect(menuButton).toBeVisible();
 
     // Click to open

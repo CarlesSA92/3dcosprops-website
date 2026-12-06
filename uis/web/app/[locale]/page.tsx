@@ -74,7 +74,7 @@ export default async function LocaleHomePage({ params }: LocalePageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-      <HomePageContent dict={dict} />
+      <HomePageContent dict={dict} locale={locale} />
     </>
   );
 }
