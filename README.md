@@ -2,7 +2,10 @@
 
 Website redesign and product platform for a 3D modeling and 3D printing studio.
 
-Current status: planning and architecture are complete, and implementation starts in Phase 1 (Home MVP).
+Current status: WIP - Business flows and Backoffice plannification in Phase 4.
+
+<img width="1901" height="864" alt="image" src="https://github.com/user-attachments/assets/0e8f294a-5226-43df-aa74-43be96b9649d" />
+
 
 ## Project Goals
 
@@ -27,7 +30,7 @@ The repository follows a domain-first monorepo layout where each top-level folde
 |- .agents/        # Agent rules and operational guidance
 |- .memory-bank/   # Planning memory, progress tracking, and technical context
 |- docs/           # Product/design/backend architecture documentation
-|- assets/         # Images and assets used by the web experience
+|- media/          # Images and assets used by the web experience
 |- references/     # Visual references for final UI direction
 |- scripts/        # Automation and repository scripts
 |- services/       # API layer and backend contracts/implementations
