@@ -2,7 +2,10 @@
 
 Website redesign and product platform for a 3D modeling and 3D printing studio.
 
-Current status: Business flows and Backoffice plannification in Phase 4.
+Current status: WIP - Business flows and Backoffice plannification in Phase 4.
+
+<img width="1901" height="864" alt="image" src="https://github.com/user-attachments/assets/0e8f294a-5226-43df-aa74-43be96b9649d" />
+
 
 ## Project Goals
 
